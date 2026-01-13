@@ -1,0 +1,391 @@
+{
+  "name": "Analiza Logów copy",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -144
+      ],
+      "id": "47d3791b-5575-477a-9aba-b7cf305bed63",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "path": "/var/log/zabbix/zabbix_server.log",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -144
+      ],
+      "id": "e76f7028-5bb9-4a78-a45b-c0baa6b33315",
+      "name": "Download a file",
+      "credentials": {
+        "sshPassword": {
+          "id": "UvDFPFtpr4OPYWNQ",
+          "name": "Zabbix"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "path": "/home/n8n/logi/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "a51e7c44-4225-46fe-b810-67f985a2433b",
+      "name": "Upload a file",
+      "credentials": {
+        "sshPassword": {
+          "id": "PLsGxvQesW0xvZWc",
+          "name": "N8N"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Logi Zabbixa",
+        "height": 240,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -224
+      ],
+      "id": "62d19b22-f263-4ffb-8f0f-27493986625e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "path": "/tmp/apache_error.log",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        240
+      ],
+      "id": "15c1c460-4710-461c-b6f9-55d3b696ca77",
+      "name": "Download a file1",
+      "credentials": {
+        "sshPassword": {
+          "id": "rzp46CJgzhNghUCp",
+          "name": "Debian-Free"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "path": "/home/n8n/logi/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        32,
+        240
+      ],
+      "id": "f08d3ba6-9b0d-4d42-8dcf-220f516310d2",
+      "name": "Upload a file1",
+      "credentials": {
+        "sshPassword": {
+          "id": "PLsGxvQesW0xvZWc",
+          "name": "N8N"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Logi Apache",
+        "height": 240,
+        "width": 656,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        160
+      ],
+      "id": "e8cd11a8-43df-4fb6-89fb-408667e552e5",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "command": "sudo cp /var/log/apache2/error.log /tmp/apache_error.log && sudo chmod 644 /tmp/apache_error.log"
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        240
+      ],
+      "id": "d25ebd1a-6904-4925-9842-7195eb5e3213",
+      "name": "Execute a command",
+      "credentials": {
+        "sshPassword": {
+          "id": "rzp46CJgzhNghUCp",
+          "name": "Debian-Free"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "command": "claude -p \"Wykonaj analizę logów we wszystkich podkatalogach w /home/n8n/logi/. Przedstaw mi raport dotyczący błędów i problemów, na które powinienem zwrócić uwagę.\""
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        336,
+        272
+      ],
+      "id": "03e63d0e-3c2a-49be-874a-94d24e2ff513",
+      "name": "Analiza Logów Przez Agenta",
+      "credentials": {
+        "sshPassword": {
+          "id": "PLsGxvQesW0xvZWc",
+          "name": "N8N"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Logi Proxmox",
+        "height": 240,
+        "width": 928,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -224
+      ],
+      "id": "ad7947f5-3239-42ed-aeb7-d382ec7b8fe8",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "command": "journalctl -p err -u pvedaemon --since \"24 hours ago\""
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -144
+      ],
+      "id": "ea34450b-fd4c-4107-ace8-ce1a2a6bcba3",
+      "name": "Wyświetl Logi Proxmox",
+      "credentials": {
+        "sshPassword": {
+          "id": "lNmAmyasv4WdmWO6",
+          "name": "Proxmox-New"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6f27dee6-693c-4a72-976c-4253d2ebe014",
+              "name": "stdout",
+              "value": "={{ $json.stdout }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        -144
+      ],
+      "id": "407ff628-19b3-4d63-844d-5deacd397c72",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "stdout",
+        "options": {
+          "fileName": "proxmox.txt"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        736,
+        -144
+      ],
+      "id": "a602442c-bd12-4be0-8b4f-edd6f34f89c6",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "path": "/home/n8n/logi/proxmox",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        992,
+        -144
+      ],
+      "id": "b6d36ad7-092a-4f44-81d1-44bed4206a2b",
+      "name": "Upload a file2",
+      "credentials": {
+        "sshPassword": {
+          "id": "PLsGxvQesW0xvZWc",
+          "name": "N8N"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file": {
+      "main": [
+        [
+          {
+            "node": "Execute a command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file1": {
+      "main": [
+        [
+          {
+            "node": "Upload a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a command": {
+      "main": [
+        [
+          {
+            "node": "Download a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file1": {
+      "main": [
+        [
+          {
+            "node": "Wyświetl Logi Proxmox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wyświetl Logi Proxmox": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload a file2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file2": {
+      "main": [
+        [
+          {
+            "node": "Analiza Logów Przez Agenta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b5d4e381-d0ad-4953-80c5-27f999444d98",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "eafe2bbd986238e59814b283c70b7d1fbe21985157b8fc2e91846a1f8d4dd92a"
+  },
+  "id": "mAOpislOhSASYhxX",
+  "tags": []
+}
